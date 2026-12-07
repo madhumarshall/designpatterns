@@ -20,6 +20,11 @@ Ubuntu/WSL:
 
 ```bash
 python3 /mnt/c/Agents/DesignPatterns/runManually.py
+cd /mnt/c/Agents/DesignPatterns
+./runManually.py
+./runManuallyUi.sh
+# Permission-safe fallback:
+bash ./runManuallyUi.sh
 ```
 
 Run the local browser UI (the displayed examples are never executed):
