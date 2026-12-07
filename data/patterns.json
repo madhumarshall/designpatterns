@@ -1,0 +1,252 @@
+{
+  "groups": [
+    {
+      "name": "Creational Patterns",
+      "summary": "Control object creation and decouple clients from concrete construction.",
+      "items": [
+        {
+          "id": "singleton",
+          "name": "Singleton",
+          "intent": "Ensure a class has one controlled instance and expose a global access point.",
+          "problem": "Shared configuration or a coordinator must not be duplicated.",
+          "roles": ["Singleton", "client"],
+          "flow": "Clients ask the class for its instance; the class creates it once and returns the same object.",
+          "useCases": ["Configuration registry", "Logging coordinator", "Connection manager"],
+          "tradeoffs": ["Easy access but introduces global mutable state", "Can make tests and concurrency harder"]
+        },
+        {
+          "id": "factory_method",
+          "name": "Factory Method",
+          "intent": "Let subclasses or strategy classes choose which concrete product to create.",
+          "problem": "A creator needs to work with products without hard-coding concrete classes.",
+          "roles": ["Creator", "Product", "ConcreteCreator", "ConcreteProduct"],
+          "flow": "The creator calls a factory method and works with the returned product interface.",
+          "useCases": ["UI controls by platform", "Transport creation", "Document exporters"],
+          "tradeoffs": ["Adds extension classes", "Removes direct constructor coupling"]
+        },
+        {
+          "id": "abstract_factory",
+          "name": "Abstract Factory",
+          "intent": "Create related families of objects without naming their concrete classes.",
+          "problem": "Products must remain compatible as a family across platforms or themes.",
+          "roles": ["AbstractFactory", "ConcreteFactory", "AbstractProduct", "ConcreteProduct"],
+          "flow": "A client selects one factory and obtains every related product from that family.",
+          "useCases": ["Light/dark UI families", "Cloud provider clients", "Cross-platform widgets"],
+          "tradeoffs": ["Maintains product compatibility", "Adding a new product type changes all factories"]
+        },
+        {
+          "id": "builder",
+          "name": "Builder",
+          "intent": "Construct a complex object step by step and separate construction from representation.",
+          "problem": "A constructor has many options, combinations, or required assembly steps.",
+          "roles": ["Builder", "ConcreteBuilder", "Director", "Product"],
+          "flow": "A client or director calls build steps; the builder validates and returns the final product.",
+          "useCases": ["HTTP requests", "Reports", "Meals or complex domain objects"],
+          "tradeoffs": ["Readable construction and validation", "Adds builder classes or state"]
+        },
+        {
+          "id": "prototype",
+          "name": "Prototype",
+          "intent": "Create new objects by cloning a configured prototype.",
+          "problem": "Object construction is expensive or many initialized variants are needed.",
+          "roles": ["Prototype", "ConcretePrototype", "Client", "Clone"],
+          "flow": "The client clones a registered prototype and adjusts only differing fields.",
+          "useCases": ["Document templates", "Game entities", "Workflow definitions"],
+          "tradeoffs": ["Avoids repeated expensive setup", "Deep-copy boundaries must be handled carefully"]
+        }
+      ]
+    },
+    {
+      "name": "Structural Patterns",
+      "summary": "Compose objects and adapt interfaces so systems remain flexible and simple to use.",
+      "items": [
+        {
+          "id": "adapter",
+          "name": "Adapter",
+          "intent": "Convert one interface into another that a client expects.",
+          "problem": "An existing component is useful but its method names or types are incompatible.",
+          "roles": ["Target", "Adapter", "Adaptee", "Client"],
+          "flow": "The adapter implements the target interface and delegates by translating calls to the adaptee.",
+          "useCases": ["Legacy API integration", "Third-party library wrappers", "Format conversion"],
+          "tradeoffs": ["Preserves existing clients", "Can hide translation complexity"]
+        },
+        {
+          "id": "bridge",
+          "name": "Bridge",
+          "intent": "Separate an abstraction from its implementation so both can vary independently.",
+          "problem": "Combining multiple abstractions and implementations would create a class explosion.",
+          "roles": ["Abstraction", "RefinedAbstraction", "Implementor", "ConcreteImplementor"],
+          "flow": "The abstraction delegates implementation-specific work to a composed implementor.",
+          "useCases": ["Device/rendering pairs", "Remote controls and TVs", "Storage-independent domain objects"],
+          "tradeoffs": ["Reduces subclass multiplication", "Introduces indirection and composition setup"]
+        },
+        {
+          "id": "composite",
+          "name": "Composite",
+          "intent": "Treat individual objects and object trees through one common interface.",
+          "problem": "Clients must handle leaves and containers differently.",
+          "roles": ["Component", "Leaf", "Composite", "Client"],
+          "flow": "The client calls an operation on the common component; composites recursively delegate to children.",
+          "useCases": ["Menus", "File systems", "UI component trees"],
+          "tradeoffs": ["Uniform traversal", "Can make overly broad component interfaces"]
+        },
+        {
+          "id": "decorator",
+          "name": "Decorator",
+          "intent": "Add behavior dynamically by wrapping an object without changing its class.",
+          "problem": "Subclassing every feature combination creates too many classes.",
+          "roles": ["Component", "ConcreteComponent", "Decorator", "ConcreteDecorator"],
+          "flow": "Decorators implement the same interface, perform extra behavior, and delegate to the wrapped object.",
+          "useCases": ["Encrypted/compressed streams", "Logging wrappers", "Pricing rules"],
+          "tradeoffs": ["Flexible composition", "Many small wrappers can be difficult to debug"]
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "intent": "Expose a simple interface for a complex subsystem.",
+          "problem": "Clients must coordinate many subsystem steps and classes.",
+          "roles": ["Facade", "Subsystem classes", "Client"],
+          "flow": "The facade orchestrates the subsystem while clients use one focused API.",
+          "useCases": ["Payment processing", "Video conversion", "Service startup"],
+          "tradeoffs": ["Simplifies common workflows", "Can become a large catch-all API"]
+        },
+        {
+          "id": "flyweight",
+          "name": "Flyweight",
+          "intent": "Share immutable intrinsic state between many fine-grained objects.",
+          "problem": "Creating thousands or millions of similar objects consumes too much memory.",
+          "roles": ["Flyweight", "FlyweightFactory", "Client", "ExtrinsicState"],
+          "flow": "A factory returns a shared object for repeated intrinsic state; clients supply varying context.",
+          "useCases": ["Text character styles", "Game map particles", "Cached icons"],
+          "tradeoffs": ["Large memory savings", "Requires strict immutability and state separation"]
+        },
+        {
+          "id": "proxy",
+          "name": "Proxy",
+          "intent": "Control access to an object through an interface-compatible substitute.",
+          "problem": "Construction, security, caching, or remote access must be managed before delegation.",
+          "roles": ["Subject", "RealSubject", "Proxy", "Client"],
+          "flow": "The proxy receives the request, applies policy or lazy work, and delegates when appropriate.",
+          "useCases": ["Lazy loading", "Access control", "Caching and remote services"],
+          "tradeoffs": ["Transparent control point", "Adds latency and indirection"]
+        }
+      ]
+    },
+    {
+      "name": "Behavioral Patterns",
+      "summary": "Assign responsibility, communication, and algorithms so collaboration remains controlled.",
+      "items": [
+        {
+          "id": "chain_of_responsibility",
+          "name": "Chain of Responsibility",
+          "intent": "Pass a request through a sequence until one or more handlers process it.",
+          "problem": "The sender should not know which handler will accept a request.",
+          "roles": ["Handler", "ConcreteHandler", "Client", "Request"],
+          "flow": "Each handler either processes the request or forwards it to the configured successor.",
+          "useCases": ["Authentication/filter middleware", "Support escalation", "Validation chains"],
+          "tradeoffs": ["Flexible ordering and separation", "A request may remain unhandled"]
+        },
+        {
+          "id": "command",
+          "name": "Command",
+          "intent": "Encapsulate a request as an object so it can be queued, logged, parameterized, or undone.",
+          "problem": "An invoker must be separated from the receiver and operation details.",
+          "roles": ["Command", "ConcreteCommand", "Invoker", "Receiver"],
+          "flow": "The invoker calls command.execute; the command delegates the operation and records undo state.",
+          "useCases": ["Undo/redo", "Job queues", "UI actions"],
+          "tradeoffs": ["Enables history and queuing", "Adds command objects and state management"]
+        },
+        {
+          "id": "interpreter",
+          "name": "Interpreter",
+          "intent": "Represent a simple language as an object tree and evaluate it recursively.",
+          "problem": "A small domain language has repeated syntax and evaluation rules.",
+          "roles": ["Expression", "TerminalExpression", "NonterminalExpression", "Context"],
+          "flow": "The parser builds expression objects; each expression interprets the shared context.",
+          "useCases": ["Rule languages", "Math expressions", "Configuration filters"],
+          "tradeoffs": ["Easy grammar extension", "Complex grammars need parsers/tooling instead"]
+        },
+        {
+          "id": "iterator",
+          "name": "Iterator",
+          "intent": "Traverse a collection without exposing its internal representation.",
+          "problem": "Clients should use a consistent traversal interface for different containers.",
+          "roles": ["Iterator", "Aggregate", "ConcreteIterator", "Client"],
+          "flow": "The aggregate creates an iterator that tracks position and returns the next element.",
+          "useCases": ["Collections", "Tree traversal", "Paged data"],
+          "tradeoffs": ["Uniform traversal and encapsulation", "Concurrent mutation rules are needed"]
+        },
+        {
+          "id": "mediator",
+          "name": "Mediator",
+          "intent": "Centralize complex communication so related objects do not reference one another directly.",
+          "problem": "Many-to-many object interactions become tangled and hard to change.",
+          "roles": ["Mediator", "ConcreteMediator", "Colleague"],
+          "flow": "Colleagues notify the mediator, which decides which other colleagues receive actions.",
+          "useCases": ["Dialog forms", "Chat rooms", "Air-traffic-style coordination"],
+          "tradeoffs": ["Reduces coupling", "The mediator can become a coordinator bottleneck"]
+        },
+        {
+          "id": "memento",
+          "name": "Memento",
+          "intent": "Capture and restore an object's state without exposing its representation.",
+          "problem": "Undo or checkpoints are needed while preserving encapsulation.",
+          "roles": ["Originator", "Memento", "Caretaker"],
+          "flow": "The originator creates a snapshot; a caretaker stores it and later asks the originator to restore it.",
+          "useCases": ["Editors", "Transactions", "Game saves"],
+          "tradeoffs": ["Encapsulated snapshots", "Memory use and snapshot boundaries must be managed"]
+        },
+        {
+          "id": "observer",
+          "name": "Observer",
+          "intent": "Notify dependent observers when a subject changes.",
+          "problem": "Multiple components need updates without direct ownership coupling.",
+          "roles": ["Subject", "Observer", "ConcreteSubject", "ConcreteObserver"],
+          "flow": "Observers subscribe; the subject publishes a change and each observer receives it.",
+          "useCases": ["UI events", "Reactive data", "Domain event notifications"],
+          "tradeoffs": ["Loose coupling and open subscriptions", "Ordering, memory leaks, and update cascades need care"]
+        },
+        {
+          "id": "state",
+          "name": "State",
+          "intent": "Change behavior when an object's internal state changes by delegating to state objects.",
+          "problem": "Large conditional blocks model explicit lifecycle states.",
+          "roles": ["Context", "State", "ConcreteState"],
+          "flow": "The context forwards requests to its current state, which may choose the next state.",
+          "useCases": ["Order lifecycle", "Media players", "Connection state machines"],
+          "tradeoffs": ["Makes transitions explicit", "Adds state classes and transition wiring"]
+        },
+        {
+          "id": "strategy",
+          "name": "Strategy",
+          "intent": "Encapsulate interchangeable algorithms behind a common interface.",
+          "problem": "Selecting behavior should not require changing the client with conditional branches.",
+          "roles": ["Context", "Strategy", "ConcreteStrategy"],
+          "flow": "The context receives or selects a strategy and delegates algorithm execution to it.",
+          "useCases": ["Sorting policies", "Pricing rules", "Compression or authentication methods"],
+          "tradeoffs": ["Runtime algorithm substitution", "Clients often need to choose/configure strategies"]
+        },
+        {
+          "id": "template_method",
+          "name": "Template Method",
+          "intent": "Define an algorithm skeleton while allowing subclasses to specialize selected steps.",
+          "problem": "Related algorithms share ordering but differ in a few operations.",
+          "roles": ["AbstractClass", "TemplateMethod", "ConcreteClass", "Hook"],
+          "flow": "The base class runs the fixed sequence and calls overridable or required subclass steps.",
+          "useCases": ["Build pipelines", "Data import workflows", "Game turns"],
+          "tradeoffs": ["Centralizes invariant ordering", "Subclassing can create rigid inheritance coupling"]
+        },
+        {
+          "id": "visitor",
+          "name": "Visitor",
+          "intent": "Define new operations over an object structure without changing each element class.",
+          "problem": "Several unrelated operations are needed across a stable set of element types.",
+          "roles": ["Visitor", "ConcreteVisitor", "Element", "ConcreteElement"],
+          "flow": "The client asks an element to accept a visitor; the element selects its matching visit method.",
+          "useCases": ["Compilers/AST operations", "Exporters", "Report generation"],
+          "tradeoffs": ["Easy to add operations", "Adding a new element type changes visitors"]
+        }
+      ]
+    }
+  ]
+}
