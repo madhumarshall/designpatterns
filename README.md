@@ -1,8 +1,10 @@
 # Design Patterns Manual Explorer
 
-A self-contained Java/Python learning application for all 23 classic GoF design patterns. It uses a manual, terminal-first interface with no browser or third-party Python packages.
+A self-contained Java/Python learning application for all 23 classic GoF design patterns. It provides terminal and browser interfaces with no third-party Python packages.
 
 ## Start
+
+Run the terminal explorer:
 
 ```bash
 python C:\Agents\DesignPatterns\runManually.py
@@ -19,6 +21,22 @@ Ubuntu/WSL:
 ```bash
 python3 /mnt/c/Agents/DesignPatterns/runManually.py
 ```
+
+Run the local browser UI (the displayed examples are never executed):
+
+```powershell
+python runManuallyUi.py
+```
+
+Git Bash/WSL:
+
+```bash
+./runManuallyUi.sh
+# or explicitly:
+python3 runManuallyUi.py
+```
+
+Open `http://127.0.0.1:8000/`. Use `--host` or `--port` when a different endpoint is needed. The page includes grouped search/filter, details for all Java and Python programs, copy buttons, Back/Home, and a server quit action.
 
 ## Navigation
 
@@ -88,13 +106,15 @@ python runManually.py --doctor
 ## Modular layout
 
 - `runManually.py`: menu and presentation layer.
+- `runManuallyUi.py`: dependency-free local HTTP server and browser UI.
+- `runManuallyUi.sh`: executable Unix entry point that always invokes Python.
 - `catalog.py`: catalog loading/validation.
 - `data/patterns.json`: grouped metadata and use cases.
 - `programs/java_catalog.py`: Java complete examples.
 - `programs/python_catalog.py`: Python complete examples.
 - `programs/languages.py`: language routing.
 - `live_debugger.py`: Python/JDB live instrumentation.
-- `tests/test_app.py`: catalog, compilation, runtime, and menu-support tests.
+- `tests/test_app.py`: catalog, compilation, runtime, terminal, and local HTTP UI tests.
 
 ## Tests
 
