@@ -43,6 +43,23 @@ python3 runManuallyUi.py
 
 Open `http://127.0.0.1:8000/`. Use `--host` or `--port` when a different endpoint is needed. The page includes grouped search/filter, details for all Java and Python programs, copy buttons, Back/Home, and a server quit action.
 
+## Latest Updates
+
+Choose **Latest Updates** in either launcher, click it in the browser header, or run:
+
+```bash
+python runManually.py --latest
+```
+
+The standard-library-only checker reads at most three official/current sources:
+Python What's New, Oracle's Java SE language documentation, and the official
+`iluwatar/java-design-patterns` release-history page. Results include a checked-at UTC
+time, online/fallback labels, what changed, why it matters, and a next learning
+step. Network or TLS failure uses previously cached metadata, then local source
+metadata. It never infers a release or feature that the source did not state.
+Successful metadata is cached locally in `data/latest_updates_cache.json`
+(ignored by Git).
+
 ## Navigation
 
 1. Choose Java or Python.

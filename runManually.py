@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from catalog import CatalogError, PatternCatalog
+from latest_updates import check_latest_updates, format_latest_updates
 from live_debugger import run_java, run_python
 from programs.languages import LANGUAGE_LABELS, LANGUAGE_PROGRAMS, program
 
@@ -276,6 +277,7 @@ class DesignPatternsApp:
             language = menu(
                 "Design Patterns - choose language",
                 [
+                    ("Latest Updates - official docs and release notes", "latest"),
                     ("Java (23 complete programs)", "java"),
                     ("Python (23 complete programs)", "python"),
                 ],
@@ -283,6 +285,10 @@ class DesignPatternsApp:
             )
             if language == EXIT:
                 return 0
+            if language == "latest":
+                print(format_latest_updates(check_latest_updates()))
+                input("\nEnter to return to the menu: ")
+                continue
             if self.language_menu(str(language)) == EXIT:
                 return 0
 
@@ -306,6 +312,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--live-manual", action="store_true")
     parser.add_argument("--raw-debug", action="store_true")
     parser.add_argument("--doctor", action="store_true", help="Show local runtime/tool availability.")
+    parser.add_argument("--latest", action="store_true",
+                        help="Check a bounded set of official updates with cache fallback.")
     return parser.parse_args()
 
 
@@ -326,6 +334,9 @@ def main() -> int:
             "patterns": len(app.catalog.patterns),
             "languages": sorted(LANGUAGE_LABELS),
         }, indent=2))
+        return 0
+    if args.latest:
+        print(format_latest_updates(check_latest_updates()))
         return 0
     if args.list:
         app.list_patterns(args.language)
